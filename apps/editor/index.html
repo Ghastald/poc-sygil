@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sygil Editor</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Sᛉgil</div>
+
+    <div class="project-meta">
+      <label class="meta-field">
+        <span>Titre</span>
+        <input id="titleInput" type="text" />
+      </label>
+
+      <label class="meta-field">
+        <span>Mode</span>
+        <select id="modeSelect">
+          <option value="free">Libre</option>
+          <option value="novel">Roman</option>
+        </select>
+      </label>
+
+      <span id="projectUpdatedAt"></span>
+      <span id="saveStatus" class="save-status">● sauvegardé</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="newDocBtn" type="button">Nouveau</button>
+      <button id="a5Btn" type="button">A5</button>
+      <button id="a4Btn" type="button">A4</button>
+      <button id="toggleStructureBtn" type="button">Structure : ON</button>
+      <button id="toggleDebugBtn" type="button">Debug : ON</button>
+      <button id="tocBtn" type="button">TOC</button>
+      <button id="exportBtn" type="button">Exporter JSON</button>
+      <label for="importFile" class="import-label">Importer JSON</label>
+      <input id="importFile" type="file" accept="application/json" />
+      <div id="wordcount">0 mots</div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside id="structurePanelWrapper" class="structure-panel-wrapper">
+      <div class="structure-panel-header">Structure</div>
+      <div id="structurePanel" class="structure-panel"></div>
+    </aside>
+
+    <section class="editor-pane">
+      <div class="toolbar">
+        <button id="boldBtn" type="button">B</button>
+        <button id="italicBtn" type="button">I</button>
+        <button id="paragraphBtn" type="button">P</button>
+        <button id="h1Btn" type="button">Chapitre</button>
+        <button id="h2Btn" type="button">Section</button>
+        <button id="sceneBtn" type="button">Scène</button>
+        <button id="chapterBreakBtn" type="button">Saut chapitre</button>
+        <button id="quoteBtn" type="button">❝</button>
+      </div>
+      <div id="editor"></div>
+    </section>
+
+    <aside class="preview-pane">
+      <div class="preview-stack">
+        <div id="debugPanel" class="debug-panel"></div>
+        <div id="pages-root"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="statusbar">
+    <div id="statusFormat">Format : A5</div>
+    <div id="statusPages">Pages : 0</div>
+    <div id="statusWords">Mots : 0</div>
+    <div id="statusChapter">Chapitre courant : Aucun chapitre</div>
+    <div id="statusSave">État : sauvegardé</div>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

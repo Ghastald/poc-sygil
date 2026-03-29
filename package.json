@@ -1,0 +1,23 @@
+{
+  "name": "sygil",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:editor": "vite apps/editor",
+    "dev:broadcast": "vite apps/broadcast --port 5174",
+    "dev:overlay": "vite apps/overlays/wordcount --port 5175",
+    "dev:server": "node server/index.js"
+  },
+  "dependencies": {
+    "@tiptap/core": "^2.11.5",
+    "@tiptap/extension-heading": "^2.11.5",
+    "@tiptap/extension-paragraph": "^2.11.5",
+    "@tiptap/starter-kit": "^2.11.5",
+    "express": "^5.1.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  }
+}
